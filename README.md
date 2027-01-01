@@ -35,7 +35,18 @@ It installs with `code-insiders` if it's on `PATH`, otherwise with `code`. To us
 
 1. [CI](https://github.com/dtgoitia/vscode-markdown-contacts/actions/) tests the extension and publishes it to the [marketplace](https://marketplace.visualstudio.com/items?itemName=dtgoitia.markdown-contacts). If that version is already published, it skips publishing.
 
-To publish by hand instead (avoid it when possible), set `VSCE_PAT` to a [personal access token][1] and run `npm run publish`.
+CI authenticates with [Trusted Publishing][1] (OIDC), so there is no token to store or renew. It relies on a policy in the [Marketplace publisher page](https://marketplace.visualstudio.com/manage), under **Trusted Publishing**, with these values:
+
+| Field            | Value                      |
+| ---------------- | -------------------------- |
+| Repository owner | `dtgoitia`                 |
+| Repository       | `vscode-markdown-contacts` |
+| Workflow         | `publish.yml`              |
+| Environment      | (empty)                    |
+
+Renaming the repository or the workflow file breaks publishing until the policy is updated.
+
+To publish by hand instead (avoid it when possible), set `VSCE_PAT` to a personal access token and run `npm run publish`. Azure DevOps retires global tokens on 2027-01-27.
 
 ## Features
 
@@ -71,4 +82,4 @@ Reload VSCode when you change the list of names in the extension settings.
 
 <!-- External references -->
 
-[1]: https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token "VSCode. Publishing extensions: get a personal access token"
+[1]: https://code.visualstudio.com/api/working-with-extensions/publishing-extension "VSCode. Publishing extensions"

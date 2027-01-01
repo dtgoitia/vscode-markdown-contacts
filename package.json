@@ -56,9 +56,8 @@
     "vscode:prepublish": "npm run build",
     "typecheck": "tsc -p tsconfig.json",
     "test": "npm run typecheck && node --test --test-concurrency=1 \"test/**/*.test.ts\"",
-    "publish:test-credentials": "vsce verify-pat",
     "publish": "vsce publish --no-dependencies",
-    "publish:ci": "vsce publish --no-dependencies --skip-duplicate"
+    "publish:ci": "vsce publish --no-dependencies --oidc --skip-duplicate"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

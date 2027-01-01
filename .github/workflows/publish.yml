@@ -9,6 +9,9 @@ jobs:
   publish-to-vscode-market:
     name: publish to vscode market
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # request the OIDC token that authenticates with the Marketplace
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,14 +28,7 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Test VSCode Marketplace credentials
-        run: npm run publish:test-credentials
-        env:
-          VSCODE_PUBLISHER_ID: ${{ secrets.VSCODE_PUBLISHER_ID }}
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-
+      # Needs a Trusted Publishing policy for this repository and this file name
+      # in the Marketplace, see README.md.
       - name: Publish to VSCode Marketplace
         run: npm run publish:ci
-        env:
-          VSCODE_PUBLISHER_ID: ${{ secrets.VSCODE_PUBLISHER_ID }}
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
