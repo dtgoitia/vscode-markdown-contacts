@@ -1,52 +1,41 @@
+# markdown-contacts
+
+A VS Code extension that autocompletes contact names (e.g. `@PabloPicasso`) in Markdown files.
+
 ## Extension development
 
-* Install project dependencies:
+The development environment is a Nix flake. Enter it with `nix develop`, or with [direnv](https://direnv.net/) by adding `use flake` to `.envrc`. It provides Node and installs the git hooks, which format, lint and type-check what you commit.
 
-  ```bash
-  bin/set_up_development_environment
+- Install dependencies and run the type check and the tests:
+
+  ```sh
+  npm ci
+  npm test
   ```
 
-* Debug the extension in VSCode:
+- Run every pre-commit hook on the whole repository, in a sandbox: `nix flake check`.
 
-  1. Run TypeScript compiler: `npm run watch`.
-  1. Open `src/extension.ts` in your editor.
-  1. Press `F5`.
-  1. Once the new VSCode instance is launched, select the Markdown language.
+- Debug the extension: press `F5` in VS Code with a launch configuration of type `extensionHost` that runs `npm run build` first, then open a Markdown file in the window it opens.
 
-* Publish extension:
+### Install a local build
 
-  1. Add last changes to README - ignore commits with version changes and updates to README.md to add release changes.
+```sh
+scripts/install-extension.sh
+```
 
-  1. Manually bump version:
+It bundles and packages the extension as a `.vsix` in a temporary directory, and installs it into VS Code, replacing any copy already installed. The version doesn't need a bump. Then reload VS Code (**Developer: Reload Window**).
 
-      ```bash
-      npm version patch  # major/minor/patch/...
-                         # see `npm version --help` for more options
-      ```
-    
-      Check [published versions](https://marketplace.visualstudio.com/items?itemName=dtgoitia.markdown-contacts) if you are unsure about whether you need to bump the version or not.
-  
-  1. Push latest changes: `git push --atomic origin master`  (to ensure tags are sent simultaneously)
+It installs with `code-insiders` if it's on `PATH`, otherwise with `code`. To use another VS Code CLI, set `MARKDOWN_CONTACTS_CLI` to its name or path.
 
-  1. Go to [CI](https://github.com/dtgoitia/vscode-markdown-contacts/actions/) to monitor deployment.
-    Note: the deployment will fail if there is not a new tag.
+### Publish
 
-* (**AVOID WHEN POSSIBLE**, use CI instead)
-  Manually publish the extension:
+1. Bump the version, update `CHANGELOG.md` and create the release commit with `prepare_release patch` (or `minor`, `major`). `prepare_release` is a personal script that isn't part of this repository.
 
-  1. Set up credentials as environment variables:
+1. Push `master`. A pre-push hook checks that `CHANGELOG.md` matches the git history; it also needs `prepare_release`.
 
-      - `VSCODE_PUBLISHER_ID`: publisher ID, see [here][1] for more context.
-      - `VSCE_PAT`: personal access token, follow [these instructions][1] to get one.
+1. [CI](https://github.com/dtgoitia/vscode-markdown-contacts/actions/) tests the extension and publishes it to the [marketplace](https://marketplace.visualstudio.com/items?itemName=dtgoitia.markdown-contacts). If that version is already published, it skips publishing.
 
-  1. Publish the extension bumping the version:
-
-      ```bash
-      npm run publish minor  # major/minor/patch/...
-                             # see `npm version --help` for more options
-      ```
-
-  This will bundle the extension with `webpack` (same as `npm run vscode:prepublish`) and upload it to the extension marketplace.
+To publish by hand instead (avoid it when possible), set `VSCE_PAT` to a [personal access token][1] and run `npm run publish`.
 
 ## Features
 
@@ -62,10 +51,7 @@ In the global settings (optional):
 
 ```json
 {
-  "markdown-contacts.globalNames": [
-    "GlobalName_A",
-    "GlobalName_B",
-  ],
+  "markdown-contacts.globalNames": ["GlobalName_A", "GlobalName_B"]
 }
 ```
 
@@ -73,10 +59,7 @@ In the workspace settings (optional):
 
 ```json
 {
-  "markdown-contacts.workspaceNames": [
-    "NameA",
-    "NameB",
-  ],
+  "markdown-contacts.workspaceNames": ["NameA", "NameB"]
 }
 ```
 

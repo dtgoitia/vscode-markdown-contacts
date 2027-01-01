@@ -5,7 +5,11 @@ export class Path {
   /**
    * Equivalent to Python's pathlib.Path
    */
-  constructor(private readonly path: string) { }
+  private readonly path: string;
+
+  constructor(path: string) {
+    this.path = path;
+  }
 
   public toString(): string {
     return this.path;
@@ -60,7 +64,7 @@ export class Path {
     }
 
     const children = fs.readdirSync(this.path);
-    return children.map(file => this.join(file));
+    return children.map((file) => this.join(file));
   }
 
   public isFile(): boolean {
@@ -95,7 +99,7 @@ export class Path {
 
   public lastUpdated(): Date {
     const stats = fs.statSync(this.path);
-    return stats.mtime
+    return stats.mtime;
   }
 
   public delete(): void {

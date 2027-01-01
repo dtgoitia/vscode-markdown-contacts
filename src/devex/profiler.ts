@@ -1,9 +1,9 @@
-import { Milliseconds } from "../domain/model";
+import type { Milliseconds } from "../domain/model.ts";
 
 export class Profiler {
   private startTime: Milliseconds | undefined;
   private endtTime: Milliseconds | undefined;
-  constructor() { }
+  constructor() {}
   public start(): void {
     this.startTime = this.currentTime();
   }
@@ -19,6 +19,6 @@ export class Profiler {
   }
 
   private currentTime(): Milliseconds {
-    return (new Date()).getTime();
+    return new Date().getTime();
   }
 }

@@ -1,14 +1,21 @@
-import * as vscode from 'vscode';
-import { Profiler } from './devex/profiler';
-import { Configuration } from './domain/config';
-import { ContactManager } from './domain/contacts';
-import { Contact, ContactSymbol } from './domain/model';
-import log from './logs';
+import type * as vscode from "vscode";
+import { Profiler } from "./devex/profiler.ts";
+import type { Configuration } from "./domain/config.ts";
+import type { ContactManager } from "./domain/contacts.ts";
+import type { Contact, ContactSymbol } from "./domain/model.ts";
+import log from "./logs.ts";
 
-
-export function updateContactsAsPerTextDocument({ document, contactManager, config }: { document: vscode.TextDocument, contactManager: ContactManager, config: Configuration }): void {
+export function updateContactsAsPerTextDocument({
+  document,
+  contactManager,
+  config,
+}: {
+  document: vscode.TextDocument;
+  contactManager: ContactManager;
+  config: Configuration;
+}): void {
   if (document.isClosed) {
-    log.warning(`Won't scan contacts, as the document is closed`)
+    log.warning(`Won't scan contacts, as the document is closed`);
     return;
   }
 
@@ -16,7 +23,7 @@ export function updateContactsAsPerTextDocument({ document, contactManager, conf
   profiler.start();
   const text = document.getText();
   if (text.length === 0) {
-    log.warning(`Won't scan contacts, as the document text length is zero`)
+    log.warning(`Won't scan contacts, as the document text length is zero`);
     return;
   }
   const contacts = findContactsInText(text, config.symbol);

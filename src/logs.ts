@@ -1,10 +1,10 @@
-import * as fs from 'fs';
-import * as util from 'util';
-import * as vscode from 'vscode';
-import { todo } from './devex/errors';
-import { CONFIGURATION_SECTION_NAME } from './domain/config';
-import { Path } from './io';
-import path = require('path');
+import * as fs from "fs";
+import * as path from "path";
+import * as util from "util";
+import * as vscode from "vscode";
+import { todo } from "./devex/errors.ts";
+import { CONFIGURATION_SECTION_NAME } from "./domain/config.ts";
+import { Path } from "./io.ts";
 
 interface ILogger {
   error(...items: unknown[]): void;
@@ -20,7 +20,7 @@ interface LoggerProps {
 
 class BaseLogger implements ILogger {
   public error(...items: unknown[]): void {
-    const formattedItems = items.map(item => {
+    const formattedItems = items.map((item) => {
       return item instanceof Error
         ? `${item}\n\nStack trace:\n\n${item.stack}`
         : item;
@@ -46,15 +46,15 @@ class BaseLogger implements ILogger {
     const [file, functionName] = getCaller();
 
     const message = items
-      .map(item => {
-        return typeof item === 'string'
+      .map((item) => {
+        return typeof item === "string"
           ? item
           : util.inspect(item, { depth: null });
       })
       .join(" ");
     const line = `[${level}] ${file}::${functionName}::${message}`;
 
-    console.log(line)
+    console.log(line);
     // this.channel.appendLine(line);
     this.push(line);
   }
@@ -74,7 +74,10 @@ class VSCodeLogger extends BaseLogger {
     this.logPath = outputFile || undefined;
     if (this.logPath) {
       // Print absolute path to stdout
-      console.log('Logs will be appended to:', path.resolve(this.logPath.toString()))
+      console.log(
+        "Logs will be appended to:",
+        path.resolve(this.logPath.toString()),
+      );
     }
 
     /**
@@ -89,7 +92,6 @@ class VSCodeLogger extends BaseLogger {
   }
 }
 
-
 class TestLogger extends BaseLogger {
   private logPath: Path;
 
@@ -100,7 +102,10 @@ class TestLogger extends BaseLogger {
   }
 
   public reportOutputFile(): void {
-    console.log('Logs will be appended to:', path.resolve(this.logPath.toString()));
+    console.log(
+      "Logs will be appended to:",
+      path.resolve(this.logPath.toString()),
+    );
   }
 
   protected push(line: string): void {
@@ -108,26 +113,31 @@ class TestLogger extends BaseLogger {
   }
 }
 
-
 function getCaller(): [string, string] {
   const rawStack = new Error().stack as string;
   const frame = rawStack.split("\n").slice(4, 5)[0];
-  const [functionName, dirtyFileName] = frame.replace("  at ", "").trim().split(" (");
-  const fileName = dirtyFileName === undefined
-    ? "undefined"
-    : dirtyFileName.slice(0, -1)
+  const [functionName, dirtyFileName] = frame
+    .replace("  at ", "")
+    .trim()
+    .split(" (");
+  const fileName =
+    dirtyFileName === undefined ? "undefined" : dirtyFileName.slice(0, -1);
   return [fileName, functionName];
 }
 
-enum LogLevel {
-  error = "ERROR",
-  warning = "WARNING",
-  info = "INFO",
-  debug = "DEBUG",
-}
+const LogLevel = {
+  error: "ERROR",
+  warning: "WARNING",
+  info: "INFO",
+  debug: "DEBUG",
+} as const;
+
+type LogLevel = (typeof LogLevel)[keyof typeof LogLevel];
 
 const testLogger = new TestLogger({ logPath: new Path("test.log") });
-const vscodeLogger = new VSCodeLogger({ channelName: CONFIGURATION_SECTION_NAME });
+const vscodeLogger = new VSCodeLogger({
+  channelName: CONFIGURATION_SECTION_NAME,
+});
 
 function isCodeExecutedInJestTest(): boolean {
   return process.env.JEST_WORKER_ID !== undefined;
@@ -135,9 +145,9 @@ function isCodeExecutedInJestTest(): boolean {
 
 const log: ILogger = isCodeExecutedInJestTest()
   ? (() => {
-    testLogger.reportOutputFile();
-    return testLogger;
-  })()
+      testLogger.reportOutputFile();
+      return testLogger;
+    })()
   : vscodeLogger;
 
 export default log;

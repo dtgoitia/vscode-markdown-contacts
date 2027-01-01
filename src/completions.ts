@@ -1,7 +1,7 @@
-import * as vscode from 'vscode';
-import { Configuration } from './domain/config';
-import { ContactManager } from "./domain/contacts";
-import { Contact, ContactSymbol } from "./domain/model";
+import * as vscode from "vscode";
+import type { Configuration } from "./domain/config.ts";
+import type { ContactManager } from "./domain/contacts.ts";
+import type { Contact, ContactSymbol } from "./domain/model.ts";
 
 interface Args {
   contactManager: ContactManager;
@@ -12,7 +12,9 @@ interface Args {
  * This provider will dynamically update the completions as contacts in ContactManager
  * update.
  */
-export class ContactCompletionProvider implements vscode.CompletionItemProvider {
+export class ContactCompletionProvider
+  implements vscode.CompletionItemProvider
+{
   private readonly contactManager: ContactManager;
   private readonly config: Configuration;
 
@@ -34,12 +36,15 @@ export class ContactCompletionProvider implements vscode.CompletionItemProvider 
   }
 }
 
-function createCompletionItemFromContact(contact: Contact, symbol: ContactSymbol): vscode.CompletionItem {
+function createCompletionItemFromContact(
+  contact: Contact,
+  symbol: ContactSymbol,
+): vscode.CompletionItem {
   const kind = vscode.CompletionItemKind.Text;
-  const label = contact;  // label shown in the completion pop up
+  const label = contact; // label shown in the completion pop up
   const completionItem = new vscode.CompletionItem(label, kind);
 
-  completionItem.filterText = `${symbol}${contact}`;  // user input is matched against this
+  completionItem.filterText = `${symbol}${contact}`; // user input is matched against this
   completionItem.insertText = contact; // string inserted after the triggerCharacters
 
   return completionItem;

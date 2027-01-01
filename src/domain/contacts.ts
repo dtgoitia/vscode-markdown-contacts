@@ -1,7 +1,7 @@
-import { Observable, Subject } from "rxjs";
-import { unreachable } from "../devex/errors";
-import { Contact } from "./model";
-import { SortAction } from "./sort";
+import { Subject, type Observable } from "rxjs";
+import { unreachable } from "../devex/errors.ts";
+import type { Contact } from "./model.ts";
+import { SortAction } from "./sort.ts";
 
 export class ContactManager {
   /**
@@ -67,17 +67,26 @@ export class ContactManager {
 }
 
 class ConfigContactsAdded {
-  constructor(public readonly contacts: Set<Contact>) { }
+  public readonly contacts: Set<Contact>;
+
+  constructor(contacts: Set<Contact>) {
+    this.contacts = contacts;
+  }
 }
 
 class DocumentContactsAdded {
-  constructor(public readonly contacts: Set<Contact>) { }
+  public readonly contacts: Set<Contact>;
+
+  constructor(contacts: Set<Contact>) {
+    this.contacts = contacts;
+  }
 }
 
-class AllConfigContactsDeleted { }
-class AllDocumentContactsDeleted { }
+class AllConfigContactsDeleted {}
+class AllDocumentContactsDeleted {}
 
-type ContactChanges = ConfigContactsAdded
+type ContactChanges =
+  | ConfigContactsAdded
   | DocumentContactsAdded
   | AllConfigContactsDeleted
   | AllDocumentContactsDeleted;

@@ -1,5 +1,5 @@
-import { Configuration } from "./config";
-import { ContactManager } from "./contacts";
+import type { Configuration } from "./config.ts";
+import { ContactManager } from "./contacts.ts";
 
 interface Args {
   config: Configuration;
@@ -12,7 +12,7 @@ interface App {
 export function initialize({ config }: Args): App {
   const contactManager = new ContactManager();
 
-  contactManager.batchAdd(config.contacts)
+  contactManager.batchAdd(config.contacts);
 
   return { contactManager };
 }
