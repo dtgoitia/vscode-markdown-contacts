@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2027-01-01)
+
+* `e4a5b82` devex(ci): upgrade GitHub actions to v7
+
 ## 1.2.0 (2027-01-01)
 
 * `90a5479` devex(ci): publish with OIDC instead of a stored token
