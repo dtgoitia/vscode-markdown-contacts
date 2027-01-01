@@ -27,7 +27,7 @@ export function updateContactsAsPerTextDocument({ document, contactManager, conf
 }
 
 function buildRegexPattern(symbol: ContactSymbol): RegExp {
-  const pattern = `${symbol}[A-Z][a-zA-Z]*`;
+  const pattern = `${symbol}[A-ZÑ][A-ZÑa-zñ]*`;
   return new RegExp(pattern, "g");
 }
 
