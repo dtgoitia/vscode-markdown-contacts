@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2027-01-01)
+
+* `90a5479` devex(ci): publish with OIDC instead of a stored token
+* `3f47223` devex: use a Nix flake, git hooks and a local build
+* `59ed3fa` feat: support `ñ` character
+
 ## 1.1.3 (2023-07-03)
 
 * `2d95346` fix: scan active TextEditor on start
